@@ -19,7 +19,7 @@ describe 'limits::limits', type: :define do
             limit_type: 'nofile',
             ensure: 'present',
             hard: 16_384,
-            soft: 16_384
+            soft: 16_384,
           }
         end
 
@@ -33,7 +33,7 @@ describe 'limits::limits', type: :define do
               limit_type: 'nofile',
               ensure: 'present',
               hard: 16_384,
-              soft: 16_384
+              soft: 16_384,
             )
           }
 
@@ -45,14 +45,14 @@ describe 'limits::limits', type: :define do
               group: 'root',
               force: true,
               purge: true,
-              recurse: true
+              recurse: true,
             )
           }
 
           it {
             is_expected.to contain_concat(filename).with(
               name: filename,
-              path: filename
+              path: filename,
             )
           }
 
@@ -61,7 +61,7 @@ describe 'limits::limits', type: :define do
               name: 'top_/etc/security/limits.d/username_nofile.conf',
               target: filename,
               content: "# Managed by Puppet\n\n#<domain>    <type> <item>          <value>\n",
-              order: '01'
+              order: '01',
             )
           }
 
@@ -70,7 +70,7 @@ describe 'limits::limits', type: :define do
               name: 'username_nofile',
               target: filename,
               content: "username      hard  nofile          16384\nusername      soft  nofile          16384\n",
-              order: '10'
+              order: '10',
             )
           }
 
@@ -79,7 +79,7 @@ describe 'limits::limits', type: :define do
               name: 'top_/etc/security/limits.d/username_nofile.conf',
               target: filename,
               order: '01',
-              content: "# Managed by Puppet\n\n#<domain>    <type> <item>          <value>\n"
+              content: "# Managed by Puppet\n\n#<domain>    <type> <item>          <value>\n",
             )
           }
 
@@ -88,7 +88,7 @@ describe 'limits::limits', type: :define do
               name: 'username_nofile',
               target: filename,
               order: '10',
-              content: "username      hard  nofile          16384\nusername      soft  nofile          16384\n"
+              content: "username      hard  nofile          16384\nusername      soft  nofile          16384\n",
             )
           }
 
@@ -96,7 +96,7 @@ describe 'limits::limits', type: :define do
             is_expected.to contain_concat_file(filename).with(
               path: filename,
               owner: 'root',
-              group: 'root'
+              group: 'root',
             )
           }
         end
@@ -110,7 +110,7 @@ describe 'limits::limits', type: :define do
               limit_type: 'nofile',
               ensure: 'present',
               hard: 16_384,
-              soft: 16_384
+              soft: 16_384,
             )
           }
 
@@ -122,14 +122,14 @@ describe 'limits::limits', type: :define do
               group: 'root',
               force: true,
               purge: true,
-              recurse: true
+              recurse: true,
             )
           }
 
           it {
             is_expected.to contain_concat(filename).with(
               name: filename,
-              path: filename
+              path: filename,
             )
           }
 
@@ -138,7 +138,7 @@ describe 'limits::limits', type: :define do
               name: 'top_/etc/security/limits.d/username_nofile.conf',
               target: filename,
               content: "# Managed by Puppet\n\n#<domain>    <type> <item>          <value>\n",
-              order: '01'
+              order: '01',
             )
           }
 
@@ -147,7 +147,7 @@ describe 'limits::limits', type: :define do
               name: 'username_nofile',
               target: filename,
               content: "username      hard  nofile          16384\nusername      soft  nofile          16384\n",
-              order: '10'
+              order: '10',
             )
           }
 
@@ -156,7 +156,7 @@ describe 'limits::limits', type: :define do
               name: 'top_/etc/security/limits.d/username_nofile.conf',
               target: filename,
               order: '01',
-              content: "# Managed by Puppet\n\n#<domain>    <type> <item>          <value>\n"
+              content: "# Managed by Puppet\n\n#<domain>    <type> <item>          <value>\n",
             )
           }
 
@@ -165,7 +165,7 @@ describe 'limits::limits', type: :define do
               name: 'username_nofile',
               target: filename,
               order: '10',
-              content: "username      hard  nofile          16384\nusername      soft  nofile          16384\n"
+              content: "username      hard  nofile          16384\nusername      soft  nofile          16384\n",
             )
           }
 
@@ -173,7 +173,7 @@ describe 'limits::limits', type: :define do
             is_expected.to contain_concat_file(filename).with(
               path: filename,
               owner: 'root',
-              group: 'root'
+              group: 'root',
             )
           }
         end
@@ -185,14 +185,14 @@ describe 'limits::limits', type: :define do
               limit_type: 'nofile',
               ensure: 'absent',
               hard: 16_384,
-              soft: 16_384
+              soft: 16_384,
             }
           end
 
           it {
             is_expected.to contain_concat_file(filename).with(
               path: filename,
-              ensure: 'absent'
+              ensure: 'absent',
             )
           }
         end
@@ -202,14 +202,14 @@ describe 'limits::limits', type: :define do
             {
               user: 'username',
               limit_type: 'nofile',
-              ensure: 'absent'
+              ensure: 'absent',
             }
           end
 
           it {
             is_expected.to contain_concat_file(filename).with(
               path: filename,
-              ensure: 'absent'
+              ensure: 'absent',
             )
           }
         end
@@ -221,7 +221,7 @@ describe 'limits::limits', type: :define do
               user: 'username',
               limit_type: 'nofile',
               ensure: 'present',
-              both: 16_384
+              both: 16_384,
             }
           end
 
@@ -230,7 +230,7 @@ describe 'limits::limits', type: :define do
               user: 'username',
               limit_type: 'nofile',
               ensure: 'present',
-              both: 16_384
+              both: 16_384,
             )
           }
 
@@ -242,14 +242,14 @@ describe 'limits::limits', type: :define do
               group: 'root',
               force: true,
               purge: true,
-              recurse: true
+              recurse: true,
             )
           }
 
           it {
             is_expected.to contain_concat(filename).with(
               name: filename,
-              path: filename
+              path: filename,
             )
           }
 
@@ -258,7 +258,7 @@ describe 'limits::limits', type: :define do
               name: 'top_/etc/security/limits.d/username_nofile.conf',
               target: filename,
               content: "# Managed by Puppet\n\n#<domain>    <type> <item>          <value>\n",
-              order: '01'
+              order: '01',
             )
           }
 
@@ -267,7 +267,7 @@ describe 'limits::limits', type: :define do
               name: 'username_nofile',
               target: filename,
               content: "username      -     nofile          16384\n",
-              order: '10'
+              order: '10',
             )
           }
 
@@ -276,7 +276,7 @@ describe 'limits::limits', type: :define do
               name: 'top_/etc/security/limits.d/username_nofile.conf',
               target: filename,
               order: '01',
-              content: "# Managed by Puppet\n\n#<domain>    <type> <item>          <value>\n"
+              content: "# Managed by Puppet\n\n#<domain>    <type> <item>          <value>\n",
             )
           }
 
@@ -285,7 +285,7 @@ describe 'limits::limits', type: :define do
               name: 'username_nofile',
               target: filename,
               order: '10',
-              content: "username      -     nofile          16384\n"
+              content: "username      -     nofile          16384\n",
             )
           }
 
@@ -293,7 +293,7 @@ describe 'limits::limits', type: :define do
             is_expected.to contain_concat_file(filename).with(
               path: filename,
               owner: 'root',
-              group: 'root'
+              group: 'root',
             )
           }
         end
@@ -306,7 +306,7 @@ describe 'limits::limits', type: :define do
               limit_type: 'nofile',
               ensure: 'present',
               both: 16_384,
-              target: '99-service.conf'
+              target: '99-service.conf',
             }
           end
 
@@ -316,7 +316,7 @@ describe 'limits::limits', type: :define do
               limit_type: 'nofile',
               ensure: 'present',
               both: 16_384,
-              target: '99-service.conf'
+              target: '99-service.conf',
             )
           }
 
@@ -328,14 +328,14 @@ describe 'limits::limits', type: :define do
               group: 'root',
               force: true,
               purge: true,
-              recurse: true
+              recurse: true,
             )
           }
 
           it {
             is_expected.to contain_concat('/etc/security/limits.d/99-service.conf').with(
               name: '/etc/security/limits.d/99-service.conf',
-              path: '/etc/security/limits.d/99-service.conf'
+              path: '/etc/security/limits.d/99-service.conf',
             )
           }
 
@@ -344,7 +344,7 @@ describe 'limits::limits', type: :define do
               name: 'top_/etc/security/limits.d/99-service.conf',
               target: '/etc/security/limits.d/99-service.conf',
               content: "# Managed by Puppet\n\n#<domain>    <type> <item>          <value>\n",
-              order: '01'
+              order: '01',
             )
           }
 
@@ -353,7 +353,7 @@ describe 'limits::limits', type: :define do
               name: 'username_nofile',
               target: '/etc/security/limits.d/99-service.conf',
               content: "username      -     nofile          16384\n",
-              order: '10'
+              order: '10',
             )
           }
 
@@ -362,7 +362,7 @@ describe 'limits::limits', type: :define do
               name: 'top_/etc/security/limits.d/99-service.conf',
               target: '/etc/security/limits.d/99-service.conf',
               order: '01',
-              content: "# Managed by Puppet\n\n#<domain>    <type> <item>          <value>\n"
+              content: "# Managed by Puppet\n\n#<domain>    <type> <item>          <value>\n",
             )
           }
 
@@ -371,7 +371,7 @@ describe 'limits::limits', type: :define do
               name: 'username_nofile',
               target: '/etc/security/limits.d/99-service.conf',
               order: '10',
-              content: "username      -     nofile          16384\n"
+              content: "username      -     nofile          16384\n",
             )
           }
 
@@ -379,7 +379,7 @@ describe 'limits::limits', type: :define do
             is_expected.to contain_concat_file('/etc/security/limits.d/99-service.conf').with(
               path: '/etc/security/limits.d/99-service.conf',
               owner: 'root',
-              group: 'root'
+              group: 'root',
             )
           }
         end
@@ -390,7 +390,7 @@ describe 'limits::limits', type: :define do
           let(:title) { '*/nofile' }
           let :params do
             {
-              both: 16_384
+              both: 16_384,
             }
           end
 
@@ -404,14 +404,14 @@ describe 'limits::limits', type: :define do
               group: 'root',
               force: true,
               purge: true,
-              recurse: true
+              recurse: true,
             )
           }
 
           it {
             is_expected.to contain_concat('/etc/security/limits.d/default_nofile.conf').with(
               name: '/etc/security/limits.d/default_nofile.conf',
-              path: '/etc/security/limits.d/default_nofile.conf'
+              path: '/etc/security/limits.d/default_nofile.conf',
             )
           }
 
@@ -420,7 +420,7 @@ describe 'limits::limits', type: :define do
               name: 'top_/etc/security/limits.d/default_nofile.conf',
               target: '/etc/security/limits.d/default_nofile.conf',
               content: "# Managed by Puppet\n\n#<domain>    <type> <item>          <value>\n",
-              order: '01'
+              order: '01',
             )
           }
 
@@ -429,7 +429,7 @@ describe 'limits::limits', type: :define do
               name: '*_nofile',
               target: '/etc/security/limits.d/default_nofile.conf',
               content: "*             -     nofile          16384\n",
-              order: '10'
+              order: '10',
             )
           }
 
@@ -438,7 +438,7 @@ describe 'limits::limits', type: :define do
               name: 'top_/etc/security/limits.d/default_nofile.conf',
               target: '/etc/security/limits.d/default_nofile.conf',
               order: '01',
-              content: "# Managed by Puppet\n\n#<domain>    <type> <item>          <value>\n"
+              content: "# Managed by Puppet\n\n#<domain>    <type> <item>          <value>\n",
             )
           }
 
@@ -447,7 +447,7 @@ describe 'limits::limits', type: :define do
               name: '*_nofile',
               target: '/etc/security/limits.d/default_nofile.conf',
               order: '10',
-              content: "*             -     nofile          16384\n"
+              content: "*             -     nofile          16384\n",
             )
           }
 
@@ -455,7 +455,7 @@ describe 'limits::limits', type: :define do
             is_expected.to contain_concat_file('/etc/security/limits.d/default_nofile.conf').with(
               path: '/etc/security/limits.d/default_nofile.conf',
               owner: 'root',
-              group: 'root'
+              group: 'root',
             )
           }
         end
@@ -464,7 +464,7 @@ describe 'limits::limits', type: :define do
           let(:title) { 'root/nofile' }
           let :params do
             {
-              hard: 12_345
+              hard: 12_345,
             }
           end
 
@@ -476,14 +476,14 @@ describe 'limits::limits', type: :define do
               group: 'root',
               force: true,
               purge: true,
-              recurse: true
+              recurse: true,
             )
           }
 
           it {
             is_expected.to contain_concat('/etc/security/limits.d/root_nofile.conf').with(
               name: '/etc/security/limits.d/root_nofile.conf',
-              path: '/etc/security/limits.d/root_nofile.conf'
+              path: '/etc/security/limits.d/root_nofile.conf',
             )
           }
 
@@ -492,7 +492,7 @@ describe 'limits::limits', type: :define do
               name: 'top_/etc/security/limits.d/root_nofile.conf',
               target: '/etc/security/limits.d/root_nofile.conf',
               content: "# Managed by Puppet\n\n#<domain>    <type> <item>          <value>\n",
-              order: '01'
+              order: '01',
             )
           }
 
@@ -501,7 +501,7 @@ describe 'limits::limits', type: :define do
               name: 'root_nofile',
               target: '/etc/security/limits.d/root_nofile.conf',
               content: "root          hard  nofile          12345\n",
-              order: '10'
+              order: '10',
             )
           }
 
@@ -510,7 +510,7 @@ describe 'limits::limits', type: :define do
               name: 'top_/etc/security/limits.d/root_nofile.conf',
               target: '/etc/security/limits.d/root_nofile.conf',
               order: '01',
-              content: "# Managed by Puppet\n\n#<domain>    <type> <item>          <value>\n"
+              content: "# Managed by Puppet\n\n#<domain>    <type> <item>          <value>\n",
             )
           }
 
@@ -519,7 +519,7 @@ describe 'limits::limits', type: :define do
               name: 'root_nofile',
               target: '/etc/security/limits.d/root_nofile.conf',
               order: '10',
-              content: "root          hard  nofile          12345\n"
+              content: "root          hard  nofile          12345\n",
             )
           }
 
@@ -527,7 +527,7 @@ describe 'limits::limits', type: :define do
             is_expected.to contain_concat_file('/etc/security/limits.d/root_nofile.conf').with(
               path: '/etc/security/limits.d/root_nofile.conf',
               owner: 'root',
-              group: 'root'
+              group: 'root',
             )
           }
         end
@@ -539,7 +539,7 @@ describe 'limits::limits', type: :define do
           let :params do
             {
               limit_type: 'nofile',
-              both: 16_384
+              both: 16_384,
             }
           end
 
@@ -551,7 +551,7 @@ describe 'limits::limits', type: :define do
           let :params do
             {
               user: 'foo',
-              both: 16_384
+              both: 16_384,
             }
           end
 
