@@ -23,7 +23,7 @@ describe 'limits' do
             'group'   => 'root',
             'force'   => true,
             'recurse' => true,
-            'purge'   => true
+            'purge'   => true,
           )
         end
 
@@ -32,7 +32,7 @@ describe 'limits' do
             'ensure' => 'file',
             'owner'  => 'root',
             'group'  => 'root',
-            'mode'   => '0644'
+            'mode'   => '0644',
           )
         end
       end
@@ -40,7 +40,7 @@ describe 'limits' do
       describe 'with purge_limits_d_dir set to false' do
         let :params do
           {
-            purge_limits_d_dir: false
+            purge_limits_d_dir: false,
           }
         end
 
@@ -51,7 +51,7 @@ describe 'limits' do
             'group'   => 'root',
             'force'   => true,
             'recurse' => true,
-            'purge'   => false
+            'purge'   => false,
           )
         end
       end
@@ -59,7 +59,7 @@ describe 'limits' do
       describe 'with manage_limits_d_dir set to false' do
         let :params do
           {
-            manage_limits_d_dir: false
+            manage_limits_d_dir: false,
           }
         end
 
@@ -69,7 +69,7 @@ describe 'limits' do
       describe 'with manage_limits_file set to false' do
         let :params do
           {
-            manage_limits_file: false
+            manage_limits_file: false,
           }
         end
 
