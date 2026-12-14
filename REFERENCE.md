@@ -21,7 +21,7 @@ This module manages the limits of the PAM module pam_limits.
 
 #### Examples
 
-##### 
+#####
 
 ```puppet
 include limits
@@ -48,11 +48,15 @@ Data type: `String[1]`
 
 Directory for individual limits config files
 
+Default value: `'/etc/security/limits.d'`
+
 ##### <a name="-limits--manage_limits_d_dir"></a>`manage_limits_d_dir`
 
 Data type: `Boolean`
 
 Manage $limits_dir itself
+
+Default value: `true`
 
 ##### <a name="-limits--purge_limits_d_dir"></a>`purge_limits_d_dir`
 
@@ -60,11 +64,15 @@ Data type: `Boolean`
 
 Purge $limits_dir
 
+Default value: `true`
+
 ##### <a name="-limits--limits_file"></a>`limits_file`
 
 Data type: `String[1]`
 
 Basic limits configuration file
+
+Default value: `'/etc/security/limits.conf'`
 
 ##### <a name="-limits--manage_limits_file"></a>`manage_limits_file`
 
@@ -72,11 +80,15 @@ Data type: `Boolean`
 
 Manage $limits_file
 
+Default value: `true`
+
 ##### <a name="-limits--limits_file_owner"></a>`limits_file_owner`
 
 Data type: `String[1]`
 
 Owner of $limits_file
+
+Default value: `'root'`
 
 ##### <a name="-limits--limits_file_group"></a>`limits_file_group`
 
@@ -84,11 +96,15 @@ Data type: `String[1]`
 
 Group $limits_file
 
+Default value: `'root'`
+
 ##### <a name="-limits--limits_file_mode"></a>`limits_file_mode`
 
 Data type: `String[1]`
 
 Mode $limits_file
+
+Default value: `'0644'`
 
 ##### <a name="-limits--limits_template"></a>`limits_template`
 
@@ -96,11 +112,15 @@ Data type: `String[1]`
 
 Name of the template to use for $limits_file
 
+Default value: `'generic'`
+
 ##### <a name="-limits--entries"></a>`entries`
 
 Data type: `Optional[Hash[String[1], Hash[Pattern[/\A[a-z][a-z0-9_]*\Z/], Data], 1]]`
 
 limits configuration file(s) entries
+
+Default value: `undef`
 
 ## Defined types
 
@@ -209,4 +229,3 @@ Name of file in `limits::limits_dir` directory where settings will be applied.
 If provided, title with `.conf` extension will not be used as target file.
 
 Default value: `undef`
-
