@@ -4,6 +4,20 @@ All notable changes to this project will be documented in this file.
 Each new release typically also includes the latest modulesync defaults.
 These should not affect the functionality of the module.
 
+## [v7.0.0](https://github.com/saz/puppet-limits/tree/v7.0.0) (2026-12-14)
+
+[Full Changelog](https://github.com/saz/puppet-limits/compare/v6.0.0...v7.0.0)
+
+**Breaking changes:**
+
+- drop EOL Debian and Ubuntu OS [\#75](https://github.com/saz/puppet-limits/pull/75) ([saz](https://github.com/saz))
+
+**Implemented enhancements:**
+
+- add support for openvox 9 [\#76](https://github.com/saz/puppet-limits/pull/76) ([saz](https://github.com/saz))
+- Add Ubuntu 26.04 as supported OS [\#72](https://github.com/saz/puppet-limits/pull/72) ([bwitt](https://github.com/bwitt))
+- Allow puppetlabs/stdlib and puppetlabs/concat \< 11 [\#71](https://github.com/saz/puppet-limits/pull/71) ([bwitt](https://github.com/bwitt))
+
 ## [v6.0.0](https://github.com/saz/puppet-limits/tree/v6.0.0) (2025-10-17)
 
 [Full Changelog](https://github.com/saz/puppet-limits/compare/v5.0.0...v6.0.0)
